@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Poppins, Arial, sans-serif;
+      background-color: #ffd6e8; /* baby pink */
+      overflow: hidden;
+      text-align: center;
+    }
+
+    /* CATS */
+    .cats img {
+      position: fixed;
+      width: 130px;
+    }
+
+    .cat1 { top: 40px; left: -10px; }
+    .cat2 { top: 200px; right: -10px; }
+    .cat3 { bottom: 40px; left: -10px; }
+    .cat4 { bottom: 200px; right: -10px; }
+
+    .container {
+      margin-top: 35vh;
+    }
+
+    button {
+      padding: 16px 36px;
+      font-size: 22px;
+      border: none;
+      border-radius: 40px;
+      cursor: pointer;
+      margin: 15px;
+    }
+
+    #startBtn {
+      background-color: lavender;
+    }
+
+    #question,
+    #final {
+      display: none;
+    }
+
+    #yesBtn {
+      background-color: #ff9acb;
+    }
+
+    #noBtn {
+      background-color: #b0b0b0;
+      position: absolute;
+    }
+
+    .try-me {
+      font-size: 14px;
+      color: #555;
+    }
+
+    #final img {
+      width: 300px;
+      border-radius: 25px;
+      margin-top: 20px;
+    }
+
+    h1, h2 {
+      color: #7a003c;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- CATS (placeholder cute cats, you can swap later) -->
+  <div class="cats">
+    <img class="cat1" src="https://placekitten.com/200/200">
+    <img class="cat2" src="https://placekitten.com/201/201">
+    <img class="cat3" src="https://placekitten.com/202/202">
+    <img class="cat4" src="https://placekitten.com/203/203">
+  </div>
+
+  <!-- START SCREEN -->
+  <div class="container">
+    <button id="startBtn">click here</button>
+  </div>
+
+  <!-- QUESTION SCREEN -->
+  <div class="container" id="question">
+    <h1>Will you be my Valentine? 💘</h1>
+
+    <button id="yesBtn">YES 💕</button>
+    <br>
+
+    <button id="noBtn">NO</button>
+    <div class="try-me">TRY ME</div>
+  </div>
+
+  <!-- FINAL SCREEN -->
+  <div class="container" id="final">
+    <h1>THERE HE ISSSSS</h1>
+    <h2>YAYYAYAYAYAYAYYA 💖</h2>
+    <img src="me.jpg" alt="My Valentine">
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const startBtn = document.getElementById("startBtn");
+      const question = document.getElementById("question");
+      const yesBtn = document.getElementById("yesBtn");
+      const noBtn = document.getElementById("noBtn");
+      const finalScreen = document.getElementById("final");
+
+      startBtn.onclick = () => {
+        startBtn.style.display = "none";
+        question.style.display = "block";
+      };
+
+      yesBtn.onclick = () => {
+        question.style.display = "none";
+        finalScreen.style.display = "block";
+      };
+
+      noBtn.addEventListener("mouseover", () => {
+        const x = Math.random() * (window.innerWidth - 120);
+        const y = Math.random() * (window.innerHeight - 60);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+      });
+    });
+  </script>
+
+</body>
+</html>
